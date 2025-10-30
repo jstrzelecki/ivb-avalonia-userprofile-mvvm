@@ -1,0 +1,12 @@
+/home/js/RiderProjects/UserProfile-git/UserProfilegit/obj/Debug/net9.0/UserProfilegit.csproj.AssemblyReference.cache
+/home/js/RiderProjects/UserProfile-git/UserProfilegit/obj/Debug/net9.0/Avalonia/Resources.Inputs.cache
+/home/js/RiderProjects/UserProfile-git/UserProfilegit/obj/Debug/net9.0/Avalonia/resources
+/home/js/RiderProjects/UserProfile-git/UserProfilegit/obj/Debug/net9.0/UserProfilegit.GeneratedMSBuildEditorConfig.editorconfig
+/home/js/RiderProjects/UserProfile-git/UserProfilegit/obj/Debug/net9.0/UserProfilegit.AssemblyInfoInputs.cache
+/home/js/RiderProjects/UserProfile-git/UserProfilegit/obj/Debug/net9.0/UserProfilegit.AssemblyInfo.cs
+/home/js/RiderProjects/UserProfile-git/UserProfilegit/obj/Debug/net9.0/UserProfilegit.csproj.CoreCompileInputs.cache
+/home/js/RiderProjects/UserProfile-git/UserProfilegit/obj/Debug/net9.0/UserProfilegit.csproj.Fody.CopyLocal.cache
+/home/js/RiderProjects/UserProfile-git/UserProfilegit/obj/Debug/net9.0/UserProfilegit.csproj.Fody.RuntimeCopyLocal.cache
+/home/js/RiderProjects/UserProfile-git/UserProfilegit/obj/Debug/net9.0/UserProfilegit.dll
+/home/js/RiderProjects/UserProfile-git/UserProfilegit/obj/Debug/net9.0/refint/UserProfilegit.dll
+/home/js/RiderProjects/UserProfile-git/UserProfilegit/obj/Debug/net9.0/UserProfilegit.pdb

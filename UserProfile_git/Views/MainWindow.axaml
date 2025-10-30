@@ -1,0 +1,131 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:UserProfile_git.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:conv="using:Avalonia.Controls.Converters"
+        xmlns:models="clr-namespace:UserProfile_git.Models"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="UserProfilegit.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="UserProfile_git">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+    
+    <Window.Resources>
+        <conv:EnumToBoolConverter x:Key="EnumToBoolConverter" />
+    </Window.Resources>
+    
+    
+<ScrollViewer>
+   <StackPanel Margin="20" Spacing="10">
+       <TextBlock Text="Enter your name: " FontSize="20" 
+                  Background="Aquamarine" Foreground="DarkSlateGray"
+                  FontWeight="Bold" /> 
+       
+       <TextBox Text="{Binding Name , 
+                Mode=TwoWay, 
+                UpdateSourceTrigger=PropertyChanged}" 
+                Width="200" Height="30" Watermark="Type your name here"
+                />
+       
+       <StackPanel Margin="20" Orientation="Horizontal" Spacing="10">
+           <RadioButton Content="Mr" GroupName="Title"
+                        IsChecked="{Binding Title, 
+                            Mode=TwoWay,
+                            Converter={StaticResource EnumToBoolConverter},
+                            ConverterParameter={x:Static models:Title.Mr}
+                        }"
+                        />
+           <RadioButton Content="Mrs" GroupName="Title"
+                        IsChecked="{Binding Title, 
+                            Mode=TwoWay,
+                            Converter={StaticResource EnumToBoolConverter},
+                            ConverterParameter={x:Static models:Title.Mrs}
+                        }"
+           /> <RadioButton Content="Miss" GroupName="Title"
+                           IsChecked="{Binding Title, 
+                            Mode=TwoWay,
+                            Converter={StaticResource EnumToBoolConverter},
+                            ConverterParameter={x:Static models:Title.Miss}
+                        }"
+              />
+           <RadioButton Content="Bachelor" GroupName="Title"
+                        IsChecked="{Binding Title, 
+                            Mode=TwoWay,
+                            Converter={StaticResource EnumToBoolConverter},
+                            ConverterParameter={x:Static models:Title.Bachelor}
+                        }"
+           />
+       </StackPanel>
+       <TextBlock Text="Wybrano" FontStyle="Italic" Margin="0,10,0,0" />
+       <TextBlock  Text="{Binding Title}"
+                   FontSize="20" Foreground="DarkOrange"/>
+       
+       <Separator Margin="10" />
+       
+       <CheckBox Content="Subscribe to newsletter" 
+                 IsChecked="{Binding AcceptNewsLetter, Mode=TwoWay}"
+                 />
+       <TextBlock Text="{Binding AcceptNewsLetter , 
+                    StringFormat=NewsLetter accepted: {0} }" 
+                  Foreground="Gray"
+                  />
+       
+       <Separator Margin="10" />
+       <TextBlock Text="Are you happy?" FontSize="20" HorizontalAlignment="Center"/>
+       <Slider Minimum="0" Maximum="100" Value="{Binding Progress}"/>
+       <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress, Mode=TwoWay}"
+                    Width="200" Height="20"
+                    />
+       
+       <TextBlock Text="{Binding Progress, StringFormat=Progress: {0:F3} %}"/>
+       
+       <Separator Margin="10"/>
+       
+       <TextBlock Text="Select your countr:" FontWeight="Bold"/>
+       
+       <ComboBox ItemsSource="{Binding Countries, Mode=TwoWay}"
+                 SelectedItem="{Binding SelectedCountry}"
+                 Width="150"
+                 />
+       <TextBlock Text="{Binding SelectedCountry , StringFormat=You selected {0} }"
+                  Foreground="DarkSlateGray"
+                  />
+       
+       <Separator Margin="10"/>
+       <StackPanel Margin="10" Spacing="10" Orientation="Horizontal">
+           <TextBlock Text="Scooter accidents: " FontWeight="Bold"/> 
+           <TextBlock Text="(Max 10 accidents allowed!
+           " />
+           <Button
+               Content="Add accident"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               Width="150" Height="35"
+               Background="Tomato" Foreground="Wheat"
+               CornerRadius="10"
+               Command="{Binding AddAccidentCommand}"
+               />
+       </StackPanel>
+       <TextBlock Text="{Binding ScooterAccidents}" FontSize="18" VerticalAlignment="Center" />
+       
+       <Separator Margin="10"/>
+       
+         <Button Content="Show Summary" Command="{Binding ShowSummaryCommand}"
+                               Width="150" Height="35" Background="DarkCyan" Foreground="Wheat"
+                               HorizontalContentAlignment="Center"
+                               VerticalContentAlignment="Center"
+                               Padding="10" CornerRadius="10"
+                               
+                               />
+       
+   </StackPanel>
+   
+</ScrollViewer>
+</Window>
